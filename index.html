@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>粉紅思辨大冒險：高階媒體識讀與資訊評估闖關</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde2f3;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #efe7fb;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e0f5fc;
+      --error: #c53030;
+      --error-soft: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #157f4b;
+      --positive-soft: #e6f7ee;
+      --warning: #a14d05;
+      --warning-soft: #fef3dc;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (tool) */
+      --display-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2.stage-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.stage-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .muted-caption {
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .hero-mascot-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mascot-bubble {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-pink);
+      max-width: 44ch;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+      box-shadow: none;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.88rem;
+    }
+
+    /* HUD Scoreboard */
+    .hud-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hud-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      box-shadow: var(--shadow-pink);
+    }
+    .stat-pill:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .stat-pill:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .stat-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .stat-value.grape { color: var(--secondary); }
+    .stat-value.plum { color: var(--on-surface); }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+      box-shadow: inset 0 1px 3px rgb(144 120 152 / 0.25);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Stage Nav & Trophy Shelf */
+    .stage-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .stage-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-pill-link:hover {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .stage-pill-link.cleared {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .stage-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .stage-pill-link.cleared .stage-dot {
+      background: var(--positive);
+    }
+
+    /* Trophy Shelf */
+    .badge-shelf-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-slot {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .badge-slot.unlocked {
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-pink);
+      transform: translateY(-2px);
+    }
+    .badge-slot.locked .badge-svg {
+      opacity: 0.35;
+      filter: grayscale(0.8);
+    }
+    .badge-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .badge-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .badge-slot.unlocked .badge-status {
+      color: var(--primary);
+    }
+
+    /* Stage Sections */
+    .stage-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .stage-section:nth-of-type(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-section:nth-of-type(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .stage-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+    .stage-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+    }
+    .stage-progress-pill.done {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Concept Cards Grid */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .concept-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .concept-tile strong {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .concept-tile p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Mini-Labs */
+    .lab-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .seg-btn.grape.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Lab 1: Newspaper Compare & Frog Layer */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .paper-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .paper-card.paper-b { box-shadow: var(--shadow-grape); }
+    .paper-card.paper-fact { box-shadow: var(--shadow-sky); }
+    .paper-headline {
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .frog-stage-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Lab 2: Ice Cream Signal Scanner */
+    .clause-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .clause-chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .clause-chip:hover {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .clause-chip.active-fact {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .clause-chip.active-inference {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+    .clause-chip.active-opinion {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .signal-mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .signal-hidden .signal-mark {
+      background: transparent;
+      font-weight: inherit;
+      padding: 0;
+    }
+    .inspector-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Lab 3: CRAAP Radar & 5W1H */
+    .craap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .slider-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slider-label-row label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .slider-score-val {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.85rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 28px;
+    }
+    .radar-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 280px;
+      justify-content: center;
+    }
+    .w1h-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .w1h-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .w1h-btn:hover { transform: var(--pop-scale); }
+    .w1h-btn.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Lab 4: CC License Mixer */
+    .cc-mixer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .cc-toggles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .cc-toggle-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .cc-toggle-btn:hover { transform: var(--pop-scale); }
+    .cc-toggle-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .cc-toggle-btn.preset-active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .cc-result-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .cc-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .cc-perm-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .cc-perm-pill {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .cc-perm-pill.yes { background: var(--positive-soft); color: var(--positive); }
+    .cc-perm-pill.no { background: var(--error-soft); color: var(--error); }
+    .cc-perm-pill.cond { background: var(--warning-soft); color: var(--warning); }
+
+    /* Lab 5: Perspectives Matrix */
+    .stakeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stakeholder-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stakeholder-btn:hover { transform: var(--pop-scale); }
+    .stakeholder-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Quiz Challenges */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .quiz-q-title {
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.opt-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .opt-btn.opt-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .opt-btn.opt-correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .opt-btn.opt-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.94rem;
+      font-weight: 500;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok {
+      background: var(--positive-soft);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .feedback-banner.bad {
+      background: var(--warning-soft);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Mastery Summary & Footer */
+    .mastery-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lollipop-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lollipop-row {
+      display: grid;
+      grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 70px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lollipop-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .lollipop-track {
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+    .lollipop-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .lollipop-row:nth-child(2) .lollipop-bar { background: var(--data-2); }
+    .lollipop-row:nth-child(3) .lollipop-bar { background: var(--data-3); }
+    .lollipop-row:nth-child(4) .lollipop-bar { background: var(--data-4); }
+    .lollipop-row:nth-child(5) .lollipop-bar { background: var(--data-1); }
+    .lollipop-num {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      text-align: right;
+    }
+
+    .footer-sources {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .inline-msg {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .craap-layout { grid-template-columns: 1fr; }
+      .cc-mixer-grid { grid-template-columns: 1fr; }
+      .frog-stage-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .stage-section, .mastery-card {
+        padding: var(--space-lg);
+      }
+      .hud-stats-grid { grid-template-columns: 1fr; }
+      .cc-toggles { grid-template-columns: 1fr; }
+      .cc-perm-list { grid-template-columns: 1fr; }
+      .lollipop-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+      .lollipop-num { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Hero & Live Scoreboard -->
+    <header class="hero-panel">
+      <div class="hero-intro">
+        <span class="kicker-label">高階篇互動學習闖關</span>
+        <h1 class="display">媒體識讀與資訊評估<em>高階</em>冒險</h1>
+        <p class="muted-caption">
+          歡迎來到粉紅思辨學院！在這裡，你將化身資訊小偵探，挑戰五大互動關卡——從破解修圖與比報開始，學會區辨事實意見、啟動 CRAAP 驗證雷達、守護創用 CC 智慧財產，最後完成公共議題多方思辨試煉！
+        </p>
+        <div class="hero-mascot-row">
+          <!-- Cute Kawaii Bunny Detective SVG -->
+          <svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true" style="flex-shrink:0;">
+            <ellipse cx="34" cy="24" rx="10" ry="20" transform="rotate(-10 34 24)" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="34" cy="25" rx="5" ry="12" transform="rotate(-10 34 25)" fill="var(--primary-soft)"/>
+            <ellipse cx="66" cy="24" rx="10" ry="20" transform="rotate(10 66 24)" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="66" cy="25" rx="5" ry="12" transform="rotate(10 66 25)" fill="var(--primary-soft)"/>
+            <circle cx="50" cy="60" r="29" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <circle cx="38" cy="57" r="3.8" fill="var(--on-surface)"/>
+            <circle cx="62" cy="57" r="3.8" fill="var(--on-surface)"/>
+            <circle cx="32" cy="64" r="5" fill="var(--primary-container)" opacity="0.8"/>
+            <circle cx="68" cy="64" r="5" fill="var(--primary-container)" opacity="0.8"/>
+            <path d="M46 64 Q50 69 54 64" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="78" cy="76" r="11" fill="var(--tertiary-soft)" stroke="var(--secondary)" stroke-width="3"/>
+            <line x1="86" y1="84" x2="94" y2="92" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="mascot-bubble" id="mascot-speech">
+            波比偵探提示：每關都有互動實驗室和 3 道實戰題（每題 10 分），答對集滿 5 關即可奪得「終極粉紅思辨大師」皇冠勳章喔！
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-card" aria-label="學習分數與進度統計">
+        <div class="hud-stats-grid">
+          <div class="stat-pill">
+            <span class="stat-label">目前總積分</span>
+            <span class="stat-value" id="hud-score">0 / 150</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">最高連勝</span>
+            <span class="stat-value grape" id="hud-streak">0 連對</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">關卡完成</span>
+            <span class="stat-value plum" id="hud-stages">0 / 5 關</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="slider-label-row" style="margin-bottom:var(--space-xs);">
+            <span class="muted-caption" style="font-weight:700;">思辨能量條</span>
+            <span class="muted-caption" id="hud-percent" style="font-weight:800; color:var(--primary);">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-progress-track">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportLearningReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>匯出成績單</span>
+          </button>
+          <button type="button" class="btn btn-quiet btn-sm" id="reset-all-btn" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>重置全部進度</span>
+          </button>
+        </div>
+        <div class="inline-msg" id="hud-status-msg" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <!-- Quick Stage Navigation -->
+    <nav class="stage-nav-strip" aria-label="五大關卡快速導覽">
+      <a href="#stage-1" class="stage-pill-link" id="nav-stage-1"><span class="stage-dot"></span>第1關：假訊息大偵探</a>
+      <a href="#stage-2" class="stage-pill-link" id="nav-stage-2"><span class="stage-dot"></span>第2關：事實意見快篩陣</a>
+      <a href="#stage-3" class="stage-pill-link" id="nav-stage-3"><span class="stage-dot"></span>第3關：CRAAP 驗證雷達</a>
+      <a href="#stage-4" class="stage-pill-link" id="nav-stage-4"><span class="stage-dot"></span>第4關：智慧財產保衛戰</a>
+      <a href="#stage-5" class="stage-pill-link" id="nav-stage-5"><span class="stage-dot"></span>第5關：終極閱聽人試煉</a>
+    </nav>
+
+    <!-- Collectible Sticker Badges Shelf -->
+    <section class="badge-shelf-card" aria-labelledby="trophy-heading">
+      <div class="lab-header">
+        <div>
+          <h2 class="stage-title" id="trophy-heading">可愛破關<em>勳章</em>收藏櫃</h2>
+          <p class="muted-caption">完成每一關的 3 道測驗，就能解鎖專屬粉彩貼紙勳章！</p>
+        </div>
+        <span class="tag-grape" id="badge-count-tag">已解鎖 0 / 6 枚</span>
+      </div>
+      <div class="badge-grid">
+        <div class="badge-slot locked" id="badge-1">
+          <svg class="badge-svg" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/>
+            <circle cx="29" cy="29" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"/>
+            <line x1="37" y1="37" x2="46" y2="46" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="badge-name">偵探放大鏡</span>
+          <span class="badge-status" id="badge-status-1">完成第1關解鎖</span>
+        </div>
+        <div class="badge-slot locked" id="badge-2">
+          <svg class="badge-svg" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="3"/>
+            <path d="M22 30 C22 20, 42 20, 42 30 Z" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+            <polygon points="24,30 40,30 32,50" fill="var(--warning-soft)" stroke="var(--secondary)" stroke-width="2.5"/>
+          </svg>
+          <span class="badge-name">霜淇淋快篩手</span>
+          <span class="badge-status" id="badge-status-2">完成第2關解鎖</span>
+        </div>
+        <div class="badge-slot locked" id="badge-3">
+          <svg class="badge-svg" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="3"/>
+            <polygon points="32,12 48,25 42,46 22,46 16,25" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="5" fill="var(--primary)"/>
+          </svg>
+          <span class="badge-name">CRAAP 星光雷達</span>
+          <span class="badge-status" id="badge-status-3">完成第3關解鎖</span>
+        </div>
+        <div class="badge-slot locked" id="badge-4">
+          <svg class="badge-svg" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/>
+            <path d="M32 14 L46 20 V33 C46 42 39 48 32 51 C25 48 18 42 18 33 V20 Z" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"/>
+            <text x="32" y="37" text-anchor="middle" font-size="13" font-weight="900" fill="var(--primary)">CC</text>
+          </svg>
+          <span class="badge-name">創用守護盾</span>
+          <span class="badge-status" id="badge-status-4">完成第4關解鎖</span>
+        </div>
+        <div class="badge-slot locked" id="badge-5">
+          <svg class="badge-svg" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="3"/>
+            <line x1="32" y1="16" x2="32" y2="48" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="18" y1="24" x2="46" y2="24" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="19" cy="34" r="6" fill="var(--primary-container)"/>
+            <circle cx="45" cy="34" r="6" fill="var(--tertiary)"/>
+          </svg>
+          <span class="badge-name">公民思辨天平</span>
+          <span class="badge-status" id="badge-status-5">完成第5關解鎖</span>
+        </div>
+        <div class="badge-slot locked" id="badge-master">
+          <svg class="badge-svg" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="var(--warning-soft)" stroke="var(--primary)" stroke-width="3"/>
+            <polygon points="15,42 18,22 27,31 32,18 37,31 46,22 49,42" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="32" cy="18" r="3" fill="var(--primary)"/>
+          </svg>
+          <span class="badge-name">終極思辨大師</span>
+          <span class="badge-status" id="badge-status-master">全 5 關通關解鎖</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 1 ==================== -->
+    <section class="stage-section" id="stage-1" aria-labelledby="s1-heading">
+      <div class="stage-header">
+        <div class="stage-header-main">
+          <span class="kicker-label">第一關</span>
+          <h2 class="stage-title" id="s1-heading">假訊息大<em>偵探</em>：破解造假、修圖與部分真實</h2>
+          <p class="muted-caption">
+            新聞不只是「真的」或「假的」！在《超人氣新聞比賽》與資訊識讀課堂中，我們發現許多訊息是「部分真實」。學會辨識六大誤導手法與「比報」查證，才能像孫悟空一樣看穿二郎神的千變萬化！
+          </p>
+        </div>
+        <span class="stage-progress-pill" id="s1-pill">進度 0 / 3</span>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-tile">
+          <strong>好新聞的規準：求真與客觀</strong>
+          <p>記者製作新聞經過準備、採訪、查證與寫作。搶快衝人氣容易發生「眾口鑠金」的錯誤，好新聞必須兼具正確性與客觀性。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>為什麼會出現「部分真實」？</strong>
+          <p>一、傳遞過程失真（如耳語傳真遊戲）；二、不同媒體立場不同（如《竹林》羅生門）；三、商業或政治利益（置入性行銷）。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>六大刻意造假／誤導手法</strong>
+          <p>照片修圖、刻意製造圖表視覺效果、誤導性標題、民調取樣偏差、社群網站演算法同溫層，以及深假影片（Deepfake）。</p>
+        </div>
+      </div>
+
+      <!-- Stage 1 Interactive Mini-Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="sub-title">偵探實驗室：比報透視鏡 × 三層查證實驗</h3>
+            <p class="muted-caption">切換不同情境，體會為什麼只看單一標題或照片容易掉進陷阱！</p>
+          </div>
+          <div class="segmented" role="group" aria-label="第一關實驗室切換">
+            <button type="button" class="seg-btn active" id="lab1-mode-paper" onclick="setLab1Mode('paper')">比報對比分析</button>
+            <button type="button" class="seg-btn" id="lab1-mode-frog" onclick="setLab1Mode('frog')">青蛙照片三層查證</button>
+          </div>
+        </div>
+
+        <div id="lab1-paper-view">
+          <div class="compare-grid">
+            <article class="paper-card">
+              <span class="kicker-label">A 報（搶快誇大版）</span>
+              <h4 class="paper-headline">驚呆！校園圖書館竟成無人問津空城，全校閱讀力雪崩？</h4>
+              <p class="muted-caption">
+                記者於今日清晨 7:15 開館前拍攝空無一人的照片，並訪問 2 位趕著去操場打球的同學，推論學生已全面放棄紙本閱讀。
+              </p>
+              <span class="tag-grape">破綻：照片取景時機誤導 ＋ 取樣偏差</span>
+            </article>
+            <article class="paper-card paper-b">
+              <span class="kicker-label">B 報（客觀查證版）</span>
+              <h4 class="paper-headline">下課借書人潮增兩成，學期圖書借閱統計破萬冊</h4>
+              <p class="muted-caption">
+                記者查閱本學期圖書館借閱系統數據並比對去年同期紀錄，同時於午休高峰時段實地觀察與訪談圖書志工，呈現完整借閱趨勢。
+              </p>
+              <span class="tag-grape">亮點：數據佐證 ＋ 多時段實地查證</span>
+            </article>
+            <article class="paper-card paper-fact">
+              <span class="kicker-label">小記者查證筆記</span>
+              <h4 class="paper-headline">比報如何拼湊事實全貌？</h4>
+              <p class="muted-caption">
+                面對同一事件，鎖定新聞後找兩份以上不同立場報紙（如《國語日報》與資料庫紀錄）進行「比報」，能立即發現誰在片面取材！
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div id="lab1-frog-view" style="display:none;">
+          <div class="segmented" style="margin-bottom:var(--space-md);" role="group" aria-label="青蛙照片查證層級">
+            <button type="button" class="seg-btn grape active" id="frog-btn-1" onclick="setFrogLayer(1)">第1層：只看照片</button>
+            <button type="button" class="seg-btn grape" id="frog-btn-2" onclick="setFrogLayer(2)">第2層：照片＋網傳文字</button>
+            <button type="button" class="seg-btn grape" id="frog-btn-3" onclick="setFrogLayer(3)">第3層：加上資料來源查核</button>
+          </div>
+          <div class="frog-stage-box">
+            <svg width="160" height="120" viewBox="0 0 160 120" aria-hidden="true" style="justify-self:center;">
+              <rect x="6" y="6" width="148" height="108" rx="16" fill="var(--tertiary-soft)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <ellipse cx="80" cy="76" rx="42" ry="24" fill="var(--positive)" opacity="0.85"/>
+              <circle cx="62" cy="52" r="11" fill="var(--positive)"/>
+              <circle cx="98" cy="52" r="11" fill="var(--positive)"/>
+              <circle cx="62" cy="52" r="5" fill="var(--surface-container-low)"/>
+              <circle cx="98" cy="52" r="5" fill="var(--surface-container-low)"/>
+              <circle cx="63" cy="52" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="99" cy="52" r="2.5" fill="var(--on-surface)"/>
+              <path d="M64 78 Q80 88 96 78" fill="none" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="122" cy="30" r="12" fill="var(--primary-container)" opacity="0.85"/>
+              <text x="122" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="var(--on-surface)" id="frog-svg-tag">?</text>
+            </svg>
+            <div>
+              <h4 class="paper-headline" id="frog-title">第1層：單看一張可愛／奇特的青蛙照片</h4>
+              <p class="muted-caption" id="frog-desc" style="margin-top:var(--space-xs);">
+                在沒有任何說明與來源時，我們無法單憑一張圖就斷定它是真實生物攝影、合成修圖，還是發生在何時何地！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 1 Quiz -->
+      <div class="quiz-stack" id="quiz-stage-1"></div>
+    </section>
+
+    <!-- ==================== STAGE 2 ==================== -->
+    <section class="stage-section" id="stage-2" aria-labelledby="s2-heading">
+      <div class="stage-header">
+        <div class="stage-header-main">
+          <span class="kicker-label">第二關</span>
+          <h2 class="stage-title" id="s2-heading">事實意見<em>快篩</em>陣：霜淇淋混搭與信號字偵測</h2>
+          <p class="muted-caption">
+            新聞報導就像綜合霜淇淋，常把「客觀事實」和「主觀意見」混在一起！科學新聞更要注意「事實」與「科學推論」的差別，避免被誇大標題帶偏。
+          </p>
+        </div>
+        <span class="stage-progress-pill" id="s2-pill">進度 0 / 3</span>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-tile">
+          <strong>客觀事實（Fact）</strong>
+          <p>能被查證、有具體數據、時間、人物或確實發生的現象。例如：「臺灣高鐵全線長度約為 350 公里。」</p>
+        </div>
+        <div class="concept-tile">
+          <strong>主觀意見（Opinion）與信號字</strong>
+          <p>表達個人價值判斷或立場，常見信號字包含：「<strong>應該</strong>」、「<strong>建議</strong>」、「最好」、「我認為」、「最值得」。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>科學推論（Inference）與標題誇大</strong>
+          <p>科學家根據實驗結果提出的合理解釋屬於「推論」（如《誰殺了大恐龍》的推論）。許多網路標題會把「可能有關」誇大成「百分百證實」！</p>
+        </div>
+      </div>
+
+      <!-- Stage 2 Interactive Mini-Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="sub-title">霜淇淋信號字掃描器：點擊句子辨識類型</h3>
+            <p class="muted-caption">點選下方每一段新聞句子，看看它是「事實」、「推論」還是「意見」；也可以開啟信號字透視！</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="signal-toggle-btn" onclick="toggleSignalHighlight()">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>關閉信號字提示</span>
+          </button>
+        </div>
+
+        <div class="clause-stream" id="s2-clause-stream">
+          <button type="button" class="clause-chip active-fact" onclick="inspectClause(0)">
+            ① 考古學家在岩層中<span class="signal-mark">測得</span>高濃度的銥元素。
+          </button>
+          <button type="button" class="clause-chip" onclick="inspectClause(1)">
+            ② 科學家因此<span class="signal-mark">推論</span>當時可能發生小行星撞擊地球。
+          </button>
+          <button type="button" class="clause-chip" onclick="inspectClause(2)">
+            ③ 市府<span class="signal-mark">應該</span>把所有預算拿來蓋恐龍樂園，<span class="signal-mark">建議</span>立刻動工！
+          </button>
+          <button type="button" class="clause-chip" onclick="inspectClause(3)">
+            ④ 《國語日報》報導本市上週舉辦了地球科學展，共有 1,200 名學童參觀。
+          </button>
+        </div>
+
+        <div class="inspector-box" id="s2-inspector">
+          <strong style="color:var(--positive);">【判定：客觀事實 Fact】</strong>
+          <span>「測得高濃度銥元素」是經過儀器檢驗、可重複查證的實驗結果，不帶個人喜好。</span>
+        </div>
+      </div>
+
+      <!-- Stage 2 Quiz -->
+      <div class="quiz-stack" id="quiz-stage-2"></div>
+    </section>
+
+    <!-- ==================== STAGE 3 ==================== -->
+    <section class="stage-section" id="stage-3" aria-labelledby="s3-heading">
+      <div class="stage-header">
+        <div class="stage-header-main">
+          <span class="kicker-label">第三關</span>
+          <h2 class="stage-title" id="s3-heading">CRAAP 驗證<em>雷達</em>：資訊評估五指標與六何提問</h2>
+          <p class="muted-caption">
+            上網查資料做專題報告時，別急著複製貼上！先執行「停、看、聽」，運用國際通行的 CRAAP 五項評估指標與 5W1H 六何提問步驟，替網路資料做全面體檢。
+          </p>
+        </div>
+        <span class="stage-progress-pill" id="s3-pill">進度 0 / 3</span>
+      </div>
+
+      <!-- Stage 3 Interactive Mini-Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="sub-title">CRAAP 五維雷達評分儀（拖動滑桿或切換範例）</h3>
+            <p class="muted-caption">先選一個研究情景載入預設評分，或手動調整 1～5 分觀察雷達圖變化！</p>
+          </div>
+          <div class="segmented" role="group" aria-label="CRAAP 情境範例">
+            <button type="button" class="seg-btn active" id="craap-preset-science" onclick="loadCraapPreset('science')">科普權威期刊</button>
+            <button type="button" class="seg-btn" id="craap-preset-blog" onclick="loadCraapPreset('blog')">神秘網紅偏方</button>
+            <button type="button" class="seg-btn" id="craap-preset-old" onclick="loadCraapPreset('old')">2011年舊論壇</button>
+          </div>
+        </div>
+
+        <div class="craap-layout">
+          <div class="slider-list">
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <label for="slider-c">C — Currency 時效性（資料何時發布？）</label>
+                <span class="slider-score-val" id="val-c">5 分</span>
+              </div>
+              <input type="range" id="slider-c" min="1" max="5" step="1" value="5" oninput="updateCraapFromSlider()">
+            </div>
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <label for="slider-r">R — Relevance 相關性（符合探究主題嗎？）</label>
+                <span class="slider-score-val" id="val-r">5 分</span>
+              </div>
+              <input type="range" id="slider-r" min="1" max="5" step="1" value="5" oninput="updateCraapFromSlider()">
+            </div>
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <label for="slider-a1">A — Authority 權威性（作者與機構可信嗎？）</label>
+                <span class="slider-score-val" id="val-a1">5 分</span>
+              </div>
+              <input type="range" id="slider-a1" min="1" max="5" step="1" value="5" oninput="updateCraapFromSlider()">
+            </div>
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <label for="slider-a2">A — Accuracy 準確性（有證據支持嗎？）</label>
+                <span class="slider-score-val" id="val-a2">5 分</span>
+              </div>
+              <input type="range" id="slider-a2" min="1" max="5" step="1" value="5" oninput="updateCraapFromSlider()">
+            </div>
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <label for="slider-p">P — Purpose 目的性（客觀教學非廣告推銷？）</label>
+                <span class="slider-score-val" id="val-p">5 分</span>
+              </div>
+              <input type="range" id="slider-p" min="1" max="5" step="1" value="5" oninput="updateCraapFromSlider()">
+            </div>
+          </div>
+
+          <div class="radar-card">
+            <svg id="craap-radar-svg" width="240" height="220" viewBox="0 0 240 220" role="img" aria-label="CRAAP 五維雷達圖">
+              <!-- Rings -->
+              <polygon points="120,25 206,87 173,188 67,188 34,87" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <polygon points="120,57 171,94 152,155 88,155 69,94" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <polygon points="120,89 137,101 131,122 109,122 103,101" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <!-- Axes -->
+              <line x1="120" y1="110" x2="120" y2="25" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="120" y1="110" x2="206" y2="87" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="120" y1="110" x2="173" y2="188" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="120" y1="110" x2="67" y2="188" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="120" y1="110" x2="34" y2="87" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Data Polygon -->
+              <polygon id="craap-poly" points="120,25 206,87 173,188 67,188 34,87" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--primary)" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Dots -->
+              <circle id="dot-c" cx="120" cy="25" r="5" fill="var(--primary)"/>
+              <circle id="dot-r" cx="206" cy="87" r="5" fill="var(--primary)"/>
+              <circle id="dot-a1" cx="173" cy="188" r="5" fill="var(--primary)"/>
+              <circle id="dot-a2" cx="67" cy="188" r="5" fill="var(--primary)"/>
+              <circle id="dot-p" cx="34" cy="87" r="5" fill="var(--primary)"/>
+              <!-- Labels -->
+              <text x="120" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">C 時效</text>
+              <text x="218" y="88" text-anchor="start" font-size="11" font-weight="800" fill="var(--on-surface)">R 相關</text>
+              <text x="180" y="205" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">A 權威</text>
+              <text x="60" y="205" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">A 準確</text>
+              <text x="22" y="88" text-anchor="end" font-size="11" font-weight="800" fill="var(--on-surface)">P 目的</text>
+            </svg>
+            <div style="text-align:center;">
+              <strong id="craap-verdict-title" style="color:var(--positive);">總分 25 / 25：高度可信資料</strong>
+              <p class="muted-caption" id="craap-verdict-desc">時效新、具權威且立場客觀，適合直接引用於探究報告中。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5W1H Six-Step Checklist -->
+        <div>
+          <h4 class="paper-headline" style="margin-bottom:var(--space-sm);">資料評估六步驟：5W1H 六何提問（點選查看問句）</h4>
+          <div class="w1h-grid">
+            <button type="button" class="w1h-btn active" onclick="show5W1H(0, this)">What（主題）</button>
+            <button type="button" class="w1h-btn" onclick="show5W1H(1, this)">Where（來源）</button>
+            <button type="button" class="w1h-btn" onclick="show5W1H(2, this)">When（時間）</button>
+            <button type="button" class="w1h-btn" onclick="show5W1H(3, this)">Who（作者）</button>
+            <button type="button" class="w1h-btn" onclick="show5W1H(4, this)">How（論述）</button>
+            <button type="button" class="w1h-btn" onclick="show5W1H(5, this)">Why（目的）</button>
+          </div>
+          <div class="inspector-box" id="w1h-detail" style="margin-top:var(--space-sm);">
+            <strong>What — 資料的主題是什麼？</strong> 確認文章內容是否真正回答你的研究問題，對應 CRAAP 的「相關性（Relevance）」。
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 3 Quiz -->
+      <div class="quiz-stack" id="quiz-stage-3"></div>
+    </section>
+
+    <!-- ==================== STAGE 4 ==================== -->
+    <section class="stage-section" id="stage-4" aria-labelledby="s4-heading">
+      <div class="stage-header">
+        <div class="stage-header-main">
+          <span class="kicker-label">第四關</span>
+          <h2 class="stage-title" id="s4-heading">智慧財產<em>保衛</em>戰：著作權與創用 CC 授權標章</h2>
+          <p class="muted-caption">
+            當創作者完成作文、繪畫或影片的那一刻，就立即享有著作權！網路資料受「公開傳輸權」與「重製權」保護，想安心做簡報和海報，就要看懂創用 CC（Creative Commons）授權與公眾領域標章！
+          </p>
+        </div>
+        <span class="stage-progress-pill" id="s4-pill">進度 0 / 3</span>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-tile">
+          <strong>著作權的保護與迷思</strong>
+          <p>小學生作文或美術畫作也受著作權保護！「只要註明出處」並不能合法全文轉載；流傳免費盜版影片網址或抄襲心得也都是侵權行為。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>創用 CC 四大授權要素</strong>
+          <p><strong>BY</strong> 姓名標示、<strong>NC</strong> 非商業性、<strong>ND</strong> 禁止改作、<strong>SA</strong> 相同方式分享。這四項要素可組合成六種正式授權條款。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>公眾領域 CC0 與 PDM</strong>
+          <p><strong>CC0</strong> 是創作者自願拋棄著作利益釋出自由使用；<strong>PDM</strong> 則標示年代久遠早已不受著作權限制的文化館藏。</p>
+        </div>
+      </div>
+
+      <!-- Stage 4 Interactive Mini-Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="sub-title">創用 CC 標章組合魔方：點選授權要素看權限</h3>
+            <p class="muted-caption">試著勾選 NC、ND、SA 或切換 CC0 / PDM，觀察授權標章與使用限制如何變化！</p>
+          </div>
+        </div>
+
+        <div class="cc-mixer-grid">
+          <div class="cc-toggles">
+            <button type="button" class="cc-toggle-btn active" id="cc-btn-by" onclick="toggleCC('BY')">
+              <span>BY 姓名標示（必備基礎）</span>
+              <span class="muted-caption" style="font-size:0.8rem;">須依指定方式表彰原作者</span>
+            </button>
+            <button type="button" class="cc-toggle-btn" id="cc-btn-nc" onclick="toggleCC('NC')">
+              <span>NC 非商業性</span>
+              <span class="muted-caption" style="font-size:0.8rem;">不得用於營利或商業目的</span>
+            </button>
+            <button type="button" class="cc-toggle-btn" id="cc-btn-nd" onclick="toggleCC('ND')">
+              <span>ND 禁止改作</span>
+              <span class="muted-caption" style="font-size:0.8rem;">僅能原封不動重製使用</span>
+            </button>
+            <button type="button" class="cc-toggle-btn" id="cc-btn-sa" onclick="toggleCC('SA')">
+              <span>SA 相同方式分享</span>
+              <span class="muted-caption" style="font-size:0.8rem;">修改後須用相同條款散布</span>
+            </button>
+            <button type="button" class="cc-toggle-btn" id="cc-btn-cc0" onclick="selectPublicDomain('CC0')">
+              <span>CC0 公眾領域貢獻宣告</span>
+              <span class="muted-caption" style="font-size:0.8rem;">作者自願釋出完全自由用</span>
+            </button>
+            <button type="button" class="cc-toggle-btn" id="cc-btn-pdm" onclick="selectPublicDomain('PDM')">
+              <span>PDM 公眾領域標章</span>
+              <span class="muted-caption" style="font-size:0.8rem;">已逾保護年限之公共遺產</span>
+            </button>
+          </div>
+
+          <div class="cc-result-card">
+            <div class="cc-badge-row" id="cc-svg-badges"></div>
+            <h4 class="paper-headline" id="cc-code-title">CC BY（姓名標示）</h4>
+            <p class="muted-caption" id="cc-code-desc">
+              允許使用者重製、散布、傳輸以及修改著作（包含商業性利用），只要按照著作人指定的方式表彰其姓名即可！
+            </p>
+            <div class="inline-msg" id="cc-rule-note"></div>
+            <div class="cc-perm-list" id="cc-perm-list">
+              <div class="cc-perm-pill yes">學校報告可用</div>
+              <div class="cc-perm-pill yes">可修改重編</div>
+              <div class="cc-perm-pill yes">允許商業利用</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 4 Quiz -->
+      <div class="quiz-stack" id="quiz-stage-4"></div>
+    </section>
+
+    <!-- ==================== STAGE 5 ==================== -->
+    <section class="stage-section" id="stage-5" aria-labelledby="s5-heading">
+      <div class="stage-header">
+        <div class="stage-header-main">
+          <span class="kicker-label">第五關</span>
+          <h2 class="stage-title" id="s5-heading">終極閱聽人<em>思辨</em>試煉：公共利益與多方觀點</h2>
+          <p class="muted-caption">
+            成為成熟的現代公民，不只會保護自己不被假新聞騙，還要懂得看見「公共利益」與「弱勢少數的需求」。面對重大的公共議題，我們不盲從單一立場，而是主動交叉比對各方觀點！
+          </p>
+        </div>
+        <span class="stage-progress-pill" id="s5-pill">進度 0 / 3</span>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-tile">
+          <strong>公共電視（PTS）的三大價值</strong>
+          <p>經費來自政府捐贈與大眾支持，不受商業廣告綁架；致力於「提供公眾必需資訊」、「為弱勢少數服務」與「促進公民社會發展」。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>為什麼公視有東南亞語新聞？</strong>
+          <p>台灣公視提供英語、越南語、印尼語、泰國語新聞，正是為了服務在台新住民與移工等少數族群（而非人口極少且無需求對應的希臘語）。</p>
+        </div>
+        <div class="concept-tile">
+          <strong>不盲從公投小抄與單一立場</strong>
+          <p>遇到重大政策新聞（如桃園鐵路地下化爭議），要分別檢視不同角色的立場與理由，並在投票或轉傳前蒐集充分可靠的資料！</p>
+        </div>
+      </div>
+
+      <!-- Stage 5 Interactive Mini-Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="sub-title">公共議題多方觀點交叉比對盤（以重大鐵路建設爭議為例）</h3>
+            <p class="muted-caption">點選不同角色卡片，練習拆解「說話立場」、「背後考量」與「還需要查證什麼」：</p>
+          </div>
+        </div>
+
+        <div class="stakeholder-grid">
+          <button type="button" class="stakeholder-btn active" onclick="selectStakeholder(0, this)">請辭的審查委員</button>
+          <button type="button" class="stakeholder-btn" onclick="selectStakeholder(1, this)">交通部長</button>
+          <button type="button" class="stakeholder-btn" onclick="selectStakeholder(2, this)">地方政府與市民</button>
+          <button type="button" class="stakeholder-btn" onclick="selectStakeholder(3, this)">獨立公民閱聽人</button>
+        </div>
+
+        <div class="inspector-box" id="s5-perspective-box">
+          <h4 class="paper-headline" style="margin-bottom:var(--space-xs);">請辭抗議的審查委員</h4>
+          <p style="margin:0 0 var(--space-xs) 0;"><strong>表達立場：</strong>認為建設經費過高恐成財政「錢坑」，以辭職表達專業抗議。</p>
+          <p class="muted-caption"><strong>閱聽人查證提問：</strong>委員提出反對的具體財務數據與工程評估依據是什麼？有沒有其他工程專家支持或反駁他的算法？</p>
+        </div>
+      </div>
+
+      <!-- Stage 5 Quiz -->
+      <div class="quiz-stack" id="quiz-stage-5"></div>
+    </section>
+
+    <!-- Mastery Summary & Export -->
+    <section class="mastery-card" aria-labelledby="mastery-heading">
+      <div class="stage-header">
+        <div class="stage-header-main">
+          <span class="kicker-label">學習成果總覽</span>
+          <h2 class="stage-title" id="mastery-heading">五關思辨能力<em>雷達</em>結算</h2>
+          <p class="muted-caption" id="mastery-rank-text">
+            目前稱號：見習粉紅小偵探 — 繼續挑戰各關題目，解鎖全部 6 枚閃耀勳章！
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="exportLearningReport()">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>下載我的思辨成績單 (.txt)</span>
+        </button>
+      </div>
+
+      <div class="lollipop-list" id="lollipop-summary">
+        <div class="lollipop-row">
+          <span class="lollipop-label">第1關：假訊息與比報偵查</span>
+          <div class="lollipop-track"><div class="lollipop-bar" id="bar-s1"></div></div>
+          <span class="lollipop-num" id="num-s1">0 / 30</span>
+        </div>
+        <div class="lollipop-row">
+          <span class="lollipop-label">第2關：事實推論與意見快篩</span>
+          <div class="lollipop-track"><div class="lollipop-bar" id="bar-s2"></div></div>
+          <span class="lollipop-num" id="num-s2">0 / 30</span>
+        </div>
+        <div class="lollipop-row">
+          <span class="lollipop-label">第3關：CRAAP 與 5W1H 驗證</span>
+          <div class="lollipop-track"><div class="lollipop-bar" id="bar-s3"></div></div>
+          <span class="lollipop-num" id="num-s3">0 / 30</span>
+        </div>
+        <div class="lollipop-row">
+          <span class="lollipop-label">第4關：著作權與創用 CC 授權</span>
+          <div class="lollipop-track"><div class="lollipop-bar" id="bar-s4"></div></div>
+          <span class="lollipop-num" id="num-s4">0 / 30</span>
+        </div>
+        <div class="lollipop-row">
+          <span class="lollipop-label">第5關：公共利益與多方思辨</span>
+          <div class="lollipop-track"><div class="lollipop-bar" id="bar-s5"></div></div>
+          <span class="lollipop-num" id="num-s5">0 / 30</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-sources">
+      <strong>課程內容來源與致謝：</strong>本互動學習遊戲依據「教育部增置國小圖書教師輔導與教育訓練計畫——圖書資訊利用教育課程綱要」（圖2-3-1 認識與應用智慧財產權、圖3-2-1 認識新聞媒體、圖3-2-2 媒體的虛實與資訊的真假、圖3-3-1 網路資料的評估、圖3-3-2 新聞資訊的識讀）編製，並整合台灣事實查核中心、臺灣創用 CC 計畫及公共電視《別小看我》媒體識讀教學案例。
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUIZ_DATA = [
+      // Stage 1
+      {
+        id: `q1`,
+        stage: 1,
+        question: `Q1. 為什麼新聞常出現「部分真實」的現象？下列哪一項「不是」主要原因？`,
+        options: [
+          `資訊在傳遞過程中出錯（如耳語傳真遊戲）`,
+          `不同媒體因為立場不同，只報導事件的部分面向（羅生門）`,
+          `商業或政治利益影響，刻意置入行銷或偏頗報導`,
+          `記者在圖書館比對兩份不同立場的報紙進行詳細查證`
+        ],
+        correct: 3,
+        explanation: `查閱圖書館資料庫並比對兩份以上不同報紙（「比報」）正是查證新聞、拼湊完整事實的好方法，不會造成部分真實。`
+      },
+      {
+        id: `q2`,
+        stage: 1,
+        question: `Q2. 小美看到一張「兩根柱子高度差 5 倍」的統計圖，仔細一看卻發現縱軸（Y軸）是從 95 開始而不是 0，實際數字只差一點點！這屬於哪一種誤導手法？`,
+        options: [
+          `深假影片（Deepfake）合成`,
+          `刻意製造圖表視覺效果`,
+          `社群網站演算法同溫層`,
+          `公眾領域貢獻宣告`
+        ],
+        correct: 1,
+        explanation: `把圖表的起始數值截斷或扭曲比例，讓微小差異看起來像巨大差距，是常見的「刻意製造圖表效果」手法。`
+      },
+      {
+        id: `q3`,
+        stage: 1,
+        question: `Q3. 收到家族封閉群組傳來一張奇特的青蛙照片，上面寫著「明天起會下毒雨千萬別出門」，你應該怎麼做才正確？`,
+        options: [
+          `先轉傳給好朋友提醒大家，寧可信其有`,
+          `只看照片很逼真就立刻相信並留言感謝`,
+          `保持警覺不隨意轉傳，先確認資料來源並到台灣事實查核中心或氣象主管機關查證`,
+          `把照片修圖改成更可愛的顏色再發到社群網站`
+        ],
+        correct: 2,
+        explanation: `遇到封閉群組的可疑訊息要像孫悟空一樣保持警覺！在只看到照片與網傳文字時切勿轉傳，必須查證資料來源或透過台灣事實查核中心求證。`
+      },
+      // Stage 2
+      {
+        id: `q4`,
+        stage: 2,
+        question: `Q4. 新聞報導就像霜淇淋，常混合事實與意見。請問下列哪一句話帶有明顯的「主觀意見信號字」？`,
+        options: [
+          `本市昨日下午兩點測得最高氣溫為攝氏 33 度`,
+          `這部動畫電影已於上週五在全台 45 家戲院同步上映`,
+          `市政府「應該」全面禁止校門口販售含糖飲料，「建議」下週就實施`,
+          `根據圖書館統計，上個月最多學生借閱的書籍類別是自然科學類`
+        ],
+        correct: 2,
+        explanation: `「應該」、「建議」是典型的主觀意見信號字，表達說話者的價值判斷與主張，並非客觀可查證的事實。`
+      },
+      {
+        id: `q5`,
+        stage: 2,
+        question: `Q5. 閱讀《國語日報》或科普雜誌的科學報導時，看到「研究發現地層中含有大量銥元素，科學家推論可能與隕石撞擊有關」。這句話裡哪個部分屬於「推論」？`,
+        options: [
+          `地層中含有大量銥元素`,
+          `可能與隕石撞擊有關`,
+          `研究報告刊登在科學期刊上`,
+          `地層的挖掘地點在墨西哥`
+        ],
+        correct: 1,
+        explanation: `「測得銥元素」是可以檢驗的客觀事實；而「可能與隕石撞擊有關」則是科學家根據證據做出的合理解釋，屬於「推論」。`
+      },
+      {
+        id: `q6`,
+        stage: 2,
+        question: `Q6. 某網路新聞標題寫著：「驚人突破！每天吃一顆巧克力就能保證考一百分！」但內文其實只寫「研究顯示少量可可可能幫助短暫專注」。這則新聞犯了什麼問題？`,
+        options: [
+          `新聞標題誇大了科學推論`,
+          `違反了公眾領域標章規定`,
+          `過度使用公共電視經費`,
+          `完全沒有包含任何標題文字`
+        ],
+        correct: 0,
+        explanation: `許多網路新聞為了吸引點擊，會將「可能幫助專注」的謹慎推論，誇大成「保證考一百分」的聳動標題，閱聽人一定要看內文查證！`
+      },
+      // Stage 3
+      {
+        id: `q7`,
+        stage: 3,
+        question: `Q7. 在國外盛行的 CRAAP 五項資料評估指標中，哪一項是用來思考「作者為什麼寫這篇資料（是客觀教學還是想賣商品）」，也是學生最常忽略的一項？`,
+        options: [
+          `Currency（時效性）`,
+          `Relevance（相關性）`,
+          `Authority（權威性）`,
+          `Purpose（目的性）`
+        ],
+        correct: 3,
+        explanation: `Purpose（目的性）檢視資料發布背後的動機（告知、說服、商業推銷或娛樂），這正是評估網路資料時最容易被忽略但卻最關鍵的指標！`
+      },
+      {
+        id: `q8`,
+        stage: 3,
+        question: `Q8. 在資料評估六步驟的「5W1H 六何提問」中，如果想確認這篇文章「是不是 10 年前早就過時的舊資料」，應該提出哪一個問題？`,
+        options: [
+          `What：資料的主題是什麼？`,
+          `When：資料是什麼時候發布的？（對應時效性 Currency）`,
+          `Who：資料的作者是誰？（對應權威性 Authority）`,
+          `How：作者如何論述資料？`
+        ],
+        correct: 1,
+        explanation: `When 詢問資料發布與更新的時間點，對應 CRAAP 指標中的時效性（Currency）。`
+      },
+      {
+        id: `q9`,
+        stage: 3,
+        question: `Q9. 小華進行「校園植物偵查隊」專題探究時，找到兩個網頁：甲網頁沒有作者署名且充滿彈出式減肥廣告；乙網頁是農委會或科博館的植物資料庫，附有學者姓名與最新更新日期。依 CRAAP 原則應該選哪一個？`,
+        options: [
+          `選甲網頁，因為字數很少看起來比較輕鬆`,
+          `選乙網頁，因為它的權威性（Authority）、準確性（Accuracy）與目的性（Purpose）都更可靠`,
+          `兩個都不看，隨便自己編造植物名稱`,
+          `只看甲網頁的漂亮插圖直接當作科學證據`
+        ],
+        correct: 1,
+        explanation: `乙網頁來自專業機構與學者（高權威性）、無商業推銷動機（客觀目的性）且資料最新，完全符合 CRAAP 驗證指標！`
+      },
+      // Stage 4
+      {
+        id: `q10`,
+        stage: 4,
+        question: `Q10. 關於校園著作權利用，下列哪一種說法是「正確」的？`,
+        options: [
+          `只要在網路文章最後加上「本文轉載自某網站並註明原作者」，就可以合法全文複製轉貼`,
+          `國小學生的作文和美術繪畫作品還沒出版，所以不受著作權法保護`,
+          `同學之間流傳「復仇者聯盟」免費非高清盜版電影網址沒關係，因為自己沒有花錢買`,
+          `創作者在作品完成當下就享有著作權；學生為了個人學習，可在合理範圍內於圖書館影印書籍部分內容並註明出處`
+        ],
+        correct: 3,
+        explanation: `作品完成即享有著作權（包含學生創作）！註明出處不等於可以全文轉載，流傳盜版影片網址也侵害公開傳輸權；為個人學習在合理範圍影印部分內容才是合法的合理使用。`
+      },
+      {
+        id: `q11`,
+        stage: 4,
+        question: `Q11. 某張攝影作品標示的授權條款說明如下：「允許使用者重製、散布、傳輸以及修改著作，但不得為商業目的之使用。使用時必須按照著作人指定的方式表彰其姓名。」請問這是哪一種創用 CC 標章？`,
+        options: [
+          `CC BY-NC（姓名標示－非商業性）`,
+          `CC BY-ND（姓名標示－禁止改作）`,
+          `CC BY-SA（姓名標示－相同方式分享）`,
+          `CC BY-NC-ND（姓名標示－非商業性－禁止改作）`
+        ],
+        correct: 0,
+        explanation: `可以修改（所以沒有 ND）、沒有限制須相同方式分享（所以沒有 SA）、不得商業使用（NC）、必須標示姓名（BY），因此是「CC BY-NC」！`
+      },
+      {
+        id: `q12`,
+        stage: 4,
+        question: `Q12. 在尋找免費圖庫時，看見作品標示「CC0（公眾領域貢獻宣告）」與博物館古畫標示「PDM（公眾領域標章）」，這兩者的共同點是什麼？`,
+        options: [
+          `兩者都絕對不能修改也不能用在學校簡報`,
+          `兩者都屬於公眾領域，大眾可以自由利用與再創作而不受著作權限制`,
+          `兩者都規定必須付費給博物館才能下載`,
+          `兩者都禁止使用於任何教育用途`
+        ],
+        correct: 1,
+        explanation: `CC0 是創作者主動拋棄利益釋出，PDM 是年代久遠已過著作權保護期，兩者都能讓大眾安心自由使用與再創作。`
+      },
+      // Stage 5
+      {
+        id: `q13`,
+        stage: 5,
+        question: `Q13. 為什麼台灣的公共電視（PTS）除了國語與台語、客語之外，還製作英語、越南語、印尼語、泰國語新聞，卻沒有希臘語新聞？`,
+        options: [
+          `因為希臘語發音太難，主播學不會`,
+          `因為公共電視的宗旨包含「為弱勢少數服務」，台灣有許多來自東南亞的新住民與移工朋友需要母語公共資訊`,
+          `因為商業廣告商要求只能播這幾種語言`,
+          `因為公共電視只播美食旅遊節目`
+        ],
+        correct: 1,
+        explanation: `公共電視不以商業收視為唯一考量，而是致力「提供公眾必需資訊」與「為弱勢少數服務」，照顧在台新住民與外籍工作者的資訊近用權。`
+      },
+      {
+        id: `q14`,
+        stage: 5,
+        question: `Q14. 新聞報導某項重大公共建設爭議（如桃園鐵路地下化），審查委員質疑是錢坑並請辭，交通部長則出面為政策方針辯護。身為公民閱聽人，面對「公投小抄」或單一立場報導時應該怎麼做？`,
+        options: [
+          `誰講話比較大聲、比較激動就相信誰`,
+          `直接照著網路流傳的「公投小抄」投票，省下思考時間`,
+          `先區辨各方角色立場與理由，並進一步查詢官方預算、專業報告與多方報導後再做判斷`,
+          `認為政治新聞都是假的，完全不關心任何公共事務`
+        ],
+        correct: 2,
+        explanation: `在投票或做出公共決定前，先區辨不同利害關係人的立場與背後原因，並交叉查證充分可靠的資料，才能避免錯誤判斷！`
+      },
+      {
+        id: `q15`,
+        stage: 5,
+        question: `Q15. 【終極大魔王情境】小晴要做「減塑愛地球」專題簡報：她先用 CRAAP 指標挑出環保署與大學研究報告、區分數據事實與網友情緒意見、引用標示 CC BY 的海龜照片並寫上攝影師姓名，最後對比環保團體與業者的說法。小晴運用了哪些素養？`,
+        options: [
+          `只有電腦打字速度訓練`,
+          `整合運用了資料驗證（CRAAP）、事實意見區辨、尊重智慧財產（創用CC）與多方觀點交叉比對的終極思辨力`,
+          `只使用了拍照修圖與搶快發文技巧`,
+          `違反了網路著作權法中的重製權`
+        ],
+        correct: 1,
+        explanation: `太棒了！小晴完美結合了這五大關卡的核心能力：查證來源、區辨事實意見、合法引用創用 CC 素材，以及多方觀點平衡思辨！`
+      }
+    ];
+
+    const W1H_DATA = [
+      {
+        title: `What — 資料的主題是什麼？`,
+        desc: `確認文章核心內容是否真正回答你的研究主題，對應 CRAAP 的「相關性（Relevance）」。`
+      },
+      {
+        title: `Where — 資料的來源是哪裡？`,
+        desc: `檢查網址網域（例如 .gov.tw 政府機關、.edu.tw 學術教育或新聞媒體）與傳播管道，協助判斷「準確性（Accuracy）」與「權威性」。`
+      },
+      {
+        title: `When — 資料何時發布或更新？`,
+        desc: `查看發布年份與最後更新日期，避免誤用過時舊資訊，對應 CRAAP 的「時效性（Currency）」。`
+      },
+      {
+        title: `Who — 資料的作者是誰？`,
+        desc: `確認作者是否為該領域專家、具名記者或專業研究機構，對應 CRAAP 的「權威性（Authority）」。`
+      },
+      {
+        title: `How — 作者如何論述資料？`,
+        desc: `觀察文章是否有科學數據、參考文獻與客觀邏輯，還是只有空口喊話，對應 CRAAP 的「準確性（Accuracy）」。`
+      },
+      {
+        title: `Why — 作者為什麼這樣說？`,
+        desc: `思考作者背後的動機是單純知識分享、說服立場，還是為了賣產品廣告？對應最關鍵的「目的性（Purpose）」。`
+      }
+    ];
+
+    const CLAUSE_DATA = [
+      {
+        type: `fact`,
+        badge: `【判定：客觀事實 Fact】`,
+        color: `var(--positive)`,
+        detail: `「測得高濃度銥元素」是經過儀器檢驗、可重複查證的實驗結果，不帶個人喜好。`
+      },
+      {
+        type: `inference`,
+        badge: `【判定：科學推論 Inference】`,
+        color: `var(--secondary)`,
+        detail: `「推論可能發生小行星撞擊」是科學家依據地層證據做出的合理解釋，屬於「推論」，報導時不可誇大成未證實的奇聞！`
+      },
+      {
+        type: `opinion`,
+        badge: `【判定：主觀意見 Opinion】`,
+        color: `var(--primary)`,
+        detail: `出現信號字「應該」、「建議」！這代表作者個人的價值主張與政策偏好，其他人可以有不同意見。`
+      },
+      {
+        type: `fact`,
+        badge: `【判定：客觀事實 Fact】`,
+        color: `var(--positive)`,
+        detail: `展覽舉辦的時間、地點與具體參觀人數（1,200 名）都是可向主辦單位核實的客觀事件紀錄。`
+      }
+    ];
+
+    const STAKEHOLDER_DATA = [
+      {
+        role: `請辭抗議的審查委員`,
+        stance: `認為該項地下化工程經費過高恐成財政「錢坑」，選擇以辭職表達專業抗議。`,
+        check: `閱聽人查證提問：委員提出反對的具體財務數據與工程評估依據是什麼？有沒有其他工程專家支持或反駁他的算法？`
+      },
+      {
+        role: `交通部長`,
+        stance: `尊重請辭委員的意見，但同時為國家整體軌道建設方針與長遠發展政策辯護。`,
+        check: `閱聽人查證提問：政府提出的效益評估報告（如交通改善、都市縫合效益）數據從何而來？如何分年編列預算？`
+      },
+      {
+        role: `地方政府與在地市民`,
+        stance: `關注平交道消除後的交通安全、都市景觀縫合，以及施工期間對通勤與商家的交通陣痛期。`,
+        check: `閱聽人查證提問：不同區域市民的聲音是否都有被報導？有沒有忽略少數受拆遷或噪音影響住戶的意見？`
+      },
+      {
+        role: `獨立公民閱聽人（你和我）`,
+        stance: `不急著相信單一新聞懶人包或網路公投小抄，主動對比公視、報紙資料庫與官方公開報告。`,
+        check: `閱聽人行動指南：運用「停、看、聽」與 CRAAP 檢驗各說法背後的立場與證據，再形成自己負責任的公民判斷！`
+      }
+    ];
+
+    const CC_EXPLANATIONS = {
+      'BY': {
+        title: `CC BY（姓名標示）`,
+        desc: `允許使用者重製、散布、傳輸以及修改著作（包含商業性利用），只要按照著作人指定的方式表彰其姓名即可。`,
+        perms: [`學校報告可用|yes`, `可修改重編|yes`, `允許商業利用|yes`]
+      },
+      'BY-SA': {
+        title: `CC BY-SA（姓名標示－相同方式分享）`,
+        desc: `允許重製、散布與修改（包含商業利用），但若修改該著作，衍生作品必須採用相同或類似的授權條款來散布，並標示原作者姓名。`,
+        perms: [`學校報告可用|yes`, `改作須同條款|cond`, `允許商業利用|yes`]
+      },
+      'BY-ND': {
+        title: `CC BY-ND（姓名標示－禁止改作）`,
+        desc: `允許重製、散布與傳輸著作（包含商業利用），但「不得修改、變更或節錄變形」該著作，且須標示原作者姓名。`,
+        perms: [`學校報告可用|yes`, `不可修改內容|no`, `允許商業利用|yes`]
+      },
+      'BY-NC': {
+        title: `CC BY-NC（姓名標示－非商業性）`,
+        desc: `允許重製、散布、傳輸以及修改著作，但「不得用於商業目的」，且使用時須按照著作人指定方式表彰姓名。`,
+        perms: [`學校報告可用|yes`, `可修改重編|yes`, `禁止商業營利|no`]
+      },
+      'BY-NC-SA': {
+        title: `CC BY-NC-SA（姓名標示－非商業性－相同方式分享）`,
+        desc: `允許重製與修改，但不得作為商業目的使用；若修改該著作，僅能依相同授權條款散布衍生作品，並須標示原作者姓名。`,
+        perms: [`學校報告可用|yes`, `改作須同條款|cond`, `禁止商業營利|no`]
+      },
+      'BY-NC-ND': {
+        title: `CC BY-NC-ND（姓名標示－非商業性－禁止改作）`,
+        desc: `最嚴格的創用 CC 條款：僅允許原封不動重製、散布與傳輸，不可用於商業目的、不可修改著作，且須標示原作者姓名。`,
+        perms: [`學校報告可用|yes`, `不可修改內容|no`, `禁止商業營利|no`]
+      },
+      'CC0': {
+        title: `CC0（公眾領域貢獻宣告）`,
+        desc: `創作者自願拋棄對著作的權益，釋出至公眾領域，讓其他人可以任何目的自由利用、修改與再創作，不受著作權限制。`,
+        perms: [`學校報告可用|yes`, `自由修改再創|yes`, `無商業限制|yes`]
+      },
+      'PDM': {
+        title: `PDM（公眾領域標章）`,
+        desc: `標示該作品不受著作權限制（例如博物館、圖書館典藏的古代畫作或年代久遠的歷史文獻，已超過著作權保護年限）。`,
+        perms: [`學校報告可用|yes`, `自由修改再創|yes`, `無著作權限制|yes`]
+      }
+    };
+
+    const appState = {
+      answers: {},       // { q1: { chosen: 3, correct: true } }
+      streak: 0,
+      bestStreak: 0,
+      craapPreset: `science`,
+      craapValues: [5, 5, 5, 5, 5],
+      ccMode: `license`, // 'license' | 'CC0' | 'PDM'
+      ccFlags: { NC: false, ND: false, SA: false },
+      signalVisible: true
+    };
+
+    function renderQuizzes() {
+      for (let stage = 1; stage <= 5; stage++) {
+        const container = document.getElementById(`quiz-stage-${stage}`);
+        if (!container) continue;
+        const stageQuestions = QUIZ_DATA.filter(q => q.stage === stage);
+        const letters = [`A`, `B`, `C`, `D`];
+
+        container.innerHTML = stageQuestions.map(q => {
+          const saved = appState.answers[q.id];
+          const isAnswered = Boolean(saved);
+          const optionsHtml = q.options.map((optText, idx) => {
+            let cls = `opt-btn`;
+            if (isAnswered) {
+              if (idx === q.correct) cls += ` opt-correct`;
+              else if (idx === saved.chosen && !saved.correct) cls += ` opt-wrong`;
+            }
+            return `
+              <button type="button"
+                      class="${cls}"
+                      ${isAnswered ? `disabled` : ``}
+                      onclick="answerQuestion('${q.id}', ${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${optText}</span>
+              </button>
+            `;
+          }).join(``);
+
+          let fbClass = `feedback-banner`;
+          let fbText = ``;
+          if (isAnswered) {
+            fbClass += saved.correct ? ` show ok` : ` show bad`;
+            fbText = saved.correct
+              ? `太棒了！答對獲得 10 分！${q.explanation}`
+              : `差一點點！正確答案是選項 ${letters[q.correct]}。${q.explanation}`;
+          }
+
+          return `
+            <article class="quiz-card" id="card-${q.id}">
+              <div class="quiz-q-head">
+                <h4 class="quiz-q-title">${q.question}</h4>
+                ${isAnswered ? `<span class="tag-grape">${saved.correct ? `+10 分` : `已作答`}</span>` : `<span class="kicker-label">10 分</span>`}
+              </div>
+              <div class="quiz-options">${optionsHtml}</div>
+              <div class="${fbClass}" role="status">${fbText}</div>
+            </article>
+          `;
+        }).join(``);
+      }
+    }
+
+    function answerQuestion(qId, optionIdx) {
+      if (appState.answers[qId]) return;
+      const qObj = QUIZ_DATA.find(q => q.id === qId);
+      if (!qObj) return;
+
+      const isCorrect = optionIdx === qObj.correct;
+      appState.answers[qId] = { chosen: optionIdx, correct: isCorrect };
+
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+      } else {
+        appState.streak = 0;
+      }
+
+      const mascotEl = document.getElementById(`mascot-speech`);
+      if (mascotEl) {
+        mascotEl.textContent = isCorrect
+          ? `波比偵探歡呼：答對第 ${qId.toUpperCase()} 題！目前連對 ${appState.streak} 題，思辨能量持續上升中！`
+          : `波比偵探打氣：沒關係，看懂解析就賺到了！記住關鍵線索，繼續挑戰下一題吧！`;
+      }
+
+      renderQuizzes();
+      updateDashboardStats();
+      persistState();
+    }
+
+    function updateDashboardStats() {
+      const answeredIds = Object.keys(appState.answers);
+      let totalScore = 0;
+      let clearedStages = 0;
+
+      for (let s = 1; s <= 5; s++) {
+        const sQuestions = QUIZ_DATA.filter(q => q.stage === s);
+        const sAnsweredCount = sQuestions.filter(q => Boolean(appState.answers[q.id])).length;
+        const sCorrectCount = sQuestions.filter(q => appState.answers[q.id] && appState.answers[q.id].correct).length;
+        const sScore = sCorrectCount * 10;
+        totalScore += sScore;
+
+        const isStageCleared = sAnsweredCount === sQuestions.length;
+        if (isStageCleared) clearedStages += 1;
+
+        const pill = document.getElementById(`s${s}-pill`);
+        if (pill) {
+          pill.textContent = isStageCleared
+            ? `已通關 ${sCorrectCount} / 3 題`
+            : `進度 ${sAnsweredCount} / 3`;
+          pill.classList.toggle(`done`, isStageCleared);
+        }
+
+        const navLink = document.getElementById(`nav-stage-${s}`);
+        if (navLink) navLink.classList.toggle(`cleared`, isStageCleared);
+
+        const badgeSlot = document.getElementById(`badge-${s}`);
+        const badgeStatus = document.getElementById(`badge-status-${s}`);
+        if (badgeSlot && badgeStatus) {
+          badgeSlot.classList.toggle(`unlocked`, isStageCleared);
+          badgeSlot.classList.toggle(`locked`, !isStageCleared);
+          badgeStatus.textContent = isStageCleared ? `已獲得！（${sScore}/30分）` : `完成第${s}關解鎖`;
+        }
+
+        const bar = document.getElementById(`bar-s${s}`);
+        const num = document.getElementById(`num-s${s}`);
+        if (bar) bar.style.width = `${Math.round((sScore / 30) * 100)}%`;
+        if (num) num.textContent = `${sScore} / 30`;
+      }
+
+      const masterUnlocked = clearedStages === 5;
+      const masterSlot = document.getElementById(`badge-master`);
+      const masterStatus = document.getElementById(`badge-status-master`);
+      if (masterSlot && masterStatus) {
+        masterSlot.classList.toggle(`unlocked`, masterUnlocked);
+        masterSlot.classList.toggle(`locked`, !masterUnlocked);
+        masterStatus.textContent = masterUnlocked ? `榮耀全制霸！` : `全 5 關通關解鎖`;
+      }
+
+      const unlockedTotal = clearedStages + (masterUnlocked ? 1 : 0);
+      const badgeTag = document.getElementById(`badge-count-tag`);
+      if (badgeTag) badgeTag.textContent = `已解鎖 ${unlockedTotal} / 6 枚`;
+
+      const hudScore = document.getElementById(`hud-score`);
+      const hudStreak = document.getElementById(`hud-streak`);
+      const hudStages = document.getElementById(`hud-stages`);
+      const hudPct = document.getElementById(`hud-percent`);
+      const hudFill = document.getElementById(`hud-progress-fill`);
+      const hudTrack = document.getElementById(`hud-progress-track`);
+
+      if (hudScore) hudScore.textContent = `${totalScore} / 150`;
+      if (hudStreak) hudStreak.textContent = `${appState.bestStreak} 連對`;
+      if (hudStages) hudStages.textContent = `${clearedStages} / 5 關`;
+
+      const pct = Math.round((answeredIds.length / QUIZ_DATA.length) * 100);
+      if (hudPct) hudPct.textContent = `${pct}%`;
+      if (hudFill) hudFill.style.width = `${pct}%`;
+      if (hudTrack) hudTrack.setAttribute(`aria-valuenow`, String(pct));
+
+      const rankEl = document.getElementById(`mastery-rank-text`);
+      if (rankEl) {
+        let rank = `見習粉紅小偵探`;
+        if (totalScore >= 130 && masterUnlocked) rank = `終極粉紅思辨大師`;
+        else if (totalScore >= 90) rank = `閃耀查證達人`;
+        else if (totalScore >= 50) rank = `進階媒體小尖兵`;
+        rankEl.textContent = `目前稱號：${rank}（總得分 ${totalScore} / 150 分，已完成 ${clearedStages} / 5 關）`;
+      }
+    }
+
+    /* Lab 1 Handlers */
+    function setLab1Mode(mode) {
+      const paperView = document.getElementById(`lab1-paper-view`);
+      const frogView = document.getElementById(`lab1-frog-view`);
+      const btnPaper = document.getElementById(`lab1-mode-paper`);
+      const btnFrog = document.getElementById(`lab1-mode-frog`);
+      if (!paperView || !frogView || !btnPaper || !btnFrog) return;
+
+      const isPaper = mode === `paper`;
+      paperView.style.display = isPaper ? `block` : `none`;
+      frogView.style.display = isPaper ? `none` : `block`;
+      btnPaper.classList.toggle(`active`, isPaper);
+      btnFrog.classList.toggle(`active`, !isPaper);
+    }
+
+    function setFrogLayer(layer) {
+      const titleEl = document.getElementById(`frog-title`);
+      const descEl = document.getElementById(`frog-desc`);
+      const tagEl = document.getElementById(`frog-svg-tag`);
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById(`frog-btn-${i}`);
+        if (b) b.classList.toggle(`active`, i === layer);
+      }
+      if (!titleEl || !descEl || !tagEl) return;
+
+      if (layer === 1) {
+        tagEl.textContent = `?`;
+        titleEl.textContent = `第1層：單看一張可愛／奇特的青蛙照片`;
+        descEl.textContent = `在沒有任何說明與來源時，我們無法單憑一張圖就斷定它是真實生物攝影、合成修圖，還是發生在何時何地！`;
+      } else if (layer === 2) {
+        tagEl.textContent = `!`;
+        titleEl.textContent = `第2層：照片＋驚悚網傳文字（危險誤導區）`;
+        descEl.textContent = `若照片配上「最新變種毒蛙入侵校園！」文字在封閉群組流傳，人很容易因為情緒恐慌而誤信並跟著轉傳！`;
+      } else {
+        tagEl.textContent = `OK`;
+        titleEl.textContent = `第3層：查核資料來源與事實查核中心`;
+        descEl.textContent = `比對自然生態圖鑑與「台灣事實查核中心」後才發現：這只是攝影師拍攝的無毒綠樹蛙特寫，卻被有心人移花接木！`;
+      }
+    }
+
+    /* Lab 2 Handlers */
+    function inspectClause(idx) {
+      const stream = document.getElementById(`s2-clause-stream`);
+      const box = document.getElementById(`s2-inspector`);
+      const data = CLAUSE_DATA[idx];
+      if (!stream || !box || !data) return;
+
+      const chips = stream.querySelectorAll(`.clause-chip`);
+      chips.forEach((chip, i) => {
+        chip.classList.remove(`active-fact`, `active-inference`, `active-opinion`);
+        if (i === idx) chip.classList.add(`active-${data.type}`);
+      });
+
+      box.innerHTML = `<strong style="color:${data.color};">${data.badge}</strong> <span>${data.detail}</span>`;
+    }
+
+    function toggleSignalHighlight() {
+      const stream = document.getElementById(`s2-clause-stream`);
+      const btn = document.getElementById(`signal-toggle-btn`);
+      if (!stream || !btn) return;
+      appState.signalVisible = !appState.signalVisible;
+      stream.classList.toggle(`signal-hidden`, !appState.signalVisible);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = appState.signalVisible ? `關閉信號字提示` : `開啟信號字提示`;
+    }
+
+    /* Lab 3 Handlers (CRAAP Radar + 5W1H) */
+    function loadCraapPreset(preset) {
+      appState.craapPreset = preset;
+      const presets = {
+        science: [5, 5, 5, 5, 5],
+        blog: [4, 3, 1, 1, 1],
+        old: [1, 4, 2, 2, 3]
+      };
+      const vals = presets[preset] || [5, 5, 5, 5, 5];
+      appState.craapValues = vals.slice();
+
+      [`science`, `blog`, `old`].forEach(p => {
+        const b = document.getElementById(`craap-preset-${p}`);
+        if (b) b.classList.toggle(`active`, p === preset);
+      });
+
+      const ids = [`slider-c`, `slider-r`, `slider-a1`, `slider-a2`, `slider-p`];
+      ids.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(vals[i]);
+      });
+
+      renderCraapRadar();
+      persistState();
+    }
+
+    function updateCraapFromSlider() {
+      const ids = [`slider-c`, `slider-r`, `slider-a1`, `slider-a2`, `slider-p`];
+      appState.craapValues = ids.map(id => {
+        const el = document.getElementById(id);
+        return el ? Number(el.value) : 3;
+      });
+      renderCraapRadar();
+      persistState();
+    }
+
+    function renderCraapRadar() {
+      const vals = appState.craapValues;
+      const valIds = [`val-c`, `val-r`, `val-a1`, `val-a2`, `val-p`];
+      valIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `${vals[i]} 分`;
+      });
+
+      // Pentagon vertices around (120, 110), max radius 85
+      const cx = 120;
+      const cy = 110;
+      const maxR = 85;
+      const angles = [-90, -18, 54, 126, 198];
+      const dotIds = [`dot-c`, `dot-r`, `dot-a1`, `dot-a2`, `dot-p`];
+
+      const points = vals.map((v, i) => {
+        const rad = (angles[i] * Math.PI) / 180;
+        const r = (v / 5) * maxR;
+        const x = (cx + r * Math.cos(rad)).toFixed(1);
+        const y = (cy + r * Math.sin(rad)).toFixed(1);
+        const dot = document.getElementById(dotIds[i]);
+        if (dot) {
+          dot.setAttribute(`cx`, x);
+          dot.setAttribute(`cy`, y);
+        }
+        return `${x},${y}`;
+      });
+
+      const poly = document.getElementById(`craap-poly`);
+      if (poly) poly.setAttribute(`points`, points.join(` `));
+
+      const total = vals.reduce((acc, n) => acc + n, 0);
+      const titleEl = document.getElementById(`craap-verdict-title`);
+      const descEl = document.getElementById(`craap-verdict-desc`);
+      if (!titleEl || !descEl) return;
+
+      if (total >= 20) {
+        titleEl.style.color = `var(--positive)`;
+        titleEl.textContent = `總分 ${total} / 25：高度可信資料`;
+        descEl.textContent = `時效新、具權威且立場客觀，適合直接引用於探究報告中。`;
+      } else if (total >= 13) {
+        titleEl.style.color = `var(--warning)`;
+        titleEl.textContent = `總分 ${total} / 25：需進一步交叉查證`;
+        descEl.textContent = `部分指標偏低（如時效較舊或作者不明），建議搭配權威資料庫核對！`;
+      } else {
+        titleEl.style.color = `var(--error)`;
+        titleEl.textContent = `總分 ${total} / 25：警示不可靠資料`;
+        descEl.textContent = `缺乏證據或帶有明顯商業推銷目的，請勿作為科學探究依據！`;
+      }
+    }
+
+    function show5W1H(idx, btnEl) {
+      const container = btnEl ? btnEl.parentElement : null;
+      if (container) {
+        container.querySelectorAll(`.w1h-btn`).forEach(b => b.classList.remove(`active`));
+      }
+      if (btnEl) btnEl.classList.add(`active`);
+
+      const detailEl = document.getElementById(`w1h-detail`);
+      const item = W1H_DATA[idx];
+      if (detailEl && item) {
+        detailEl.innerHTML = `<strong>${item.title}</strong> ${item.desc}`;
+      }
+    }
+
+    /* Lab 4 Handlers (CC License Mixer) */
+    function toggleCC(flag) {
+      const noteEl = document.getElementById(`cc-rule-note`);
+      if (noteEl) noteEl.textContent = ``;
+
+      if (flag === `BY`) {
+        if (noteEl) noteEl.textContent = `六種標準創用 CC 條款皆必須包含 BY（姓名標示）喔！若想完全放棄權利，請點選右下的 CC0。`;
+        return;
+      }
+
+      appState.ccMode = `license`;
+      appState.ccFlags[flag] = !appState.ccFlags[flag];
+
+      if (flag === `ND` && appState.ccFlags.ND && appState.ccFlags.SA) {
+        appState.ccFlags.SA = false;
+        if (noteEl) noteEl.textContent = `小提醒：「禁止改作 (ND)」與「相同方式分享 (SA)」互斥——不能修改就不會有衍生作品！`;
+      } else if (flag === `SA` && appState.ccFlags.SA && appState.ccFlags.ND) {
+        appState.ccFlags.ND = false;
+        if (noteEl) noteEl.textContent = `小提醒：「相同方式分享 (SA)」允許改作，因此已自動取消「禁止改作 (ND)」。`;
+      }
+
+      renderCCMixer();
+      persistState();
+    }
+
+    function selectPublicDomain(pdType) {
+      appState.ccMode = pdType;
+      const noteEl = document.getElementById(`cc-rule-note`);
+      if (noteEl) noteEl.textContent = ``;
+      renderCCMixer();
+      persistState();
+    }
+
+    function renderCCMixer() {
+      const isLicense = appState.ccMode === `license`;
+      const btnBy = document.getElementById(`cc-btn-by`);
+      const btnNc = document.getElementById(`cc-btn-nc`);
+      const btnNd = document.getElementById(`cc-btn-nd`);
+      const btnSa = document.getElementById(`cc-btn-sa`);
+      const btnCc0 = document.getElementById(`cc-btn-cc0`);
+      const btnPdm = document.getElementById(`cc-btn-pdm`);
+
+      if (btnBy) btnBy.classList.toggle(`active`, isLicense);
+      if (btnNc) btnNc.classList.toggle(`active`, isLicense && appState.ccFlags.NC);
+      if (btnNd) btnNd.classList.toggle(`active`, isLicense && appState.ccFlags.ND);
+      if (btnSa) btnSa.classList.toggle(`active`, isLicense && appState.ccFlags.SA);
+      if (btnCc0) btnCc0.classList.toggle(`preset-active`, appState.ccMode === `CC0`);
+      if (btnPdm) btnPdm.classList.toggle(`preset-active`, appState.ccMode === `PDM`);
+
+      let key = appState.ccMode;
+      let parts = [`CC`];
+      if (isLicense) {
+        const segs = [`BY`];
+        if (appState.ccFlags.NC) segs.push(`NC`);
+        if (appState.ccFlags.ND) segs.push(`ND`);
+        if (appState.ccFlags.SA) segs.push(`SA`);
+        key = segs.join(`-`);
+        parts = [`CC`].concat(segs);
+      } else {
+        parts = [appState.ccMode];
+      }
+
+      const badgesEl = document.getElementById(`cc-svg-badges`);
+      if (badgesEl) {
+        badgesEl.innerHTML = parts.map(p => `
+          <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="20" fill="${p === `CC` ? `var(--primary)` : `var(--surface-container)`}" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="23" y="27" text-anchor="middle" font-size="11" font-weight="900" fill="${p === `CC` ? `var(--on-primary)` : `var(--on-surface)`}">${p}</text>
+          </svg>
+        `).join(``);
+      }
+
+      const info = CC_EXPLANATIONS[key] || CC_EXPLANATIONS[`BY`];
+      const titleEl = document.getElementById(`cc-code-title`);
+      const descEl = document.getElementById(`cc-code-desc`);
+      const permEl = document.getElementById(`cc-perm-list`);
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (permEl) {
+        permEl.innerHTML = info.perms.map(entry => {
+          const [label, status] = entry.split(`|`);
+          return `<div class="cc-perm-pill ${status}">${label}</div>`;
+        }).join(``);
+      }
+    }
+
+    /* Lab 5 Handlers */
+    function selectStakeholder(idx, btnEl) {
+      const container = btnEl ? btnEl.parentElement : null;
+      if (container) {
+        container.querySelectorAll(`.stakeholder-btn`).forEach(b => b.classList.remove(`active`));
+      }
+      if (btnEl) btnEl.classList.add(`active`);
+
+      const box = document.getElementById(`s5-perspective-box`);
+      const data = STAKEHOLDER_DATA[idx];
+      if (box && data) {
+        box.innerHTML = `
+          <h4 class="paper-headline" style="margin-bottom:var(--space-xs);">${data.role}</h4>
+          <p style="margin:0 0 var(--space-xs) 0;"><strong>表達立場：</strong>${data.stance}</p>
+          <p class="muted-caption"><strong>${data.check}</strong></p>
+        `;
+      }
+    }
+
+    /* Reset & Export */
+    function handleResetAll(btn) {
+      const msgEl = document.getElementById(`hud-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `再點一次確認重置`;
+        if (msgEl) msgEl.textContent = `確定要清除所有答題紀錄嗎？請再點一次按鈕確認。`;
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `重置全部進度`;
+
+      appState.answers = {};
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.craapPreset = `science`;
+      appState.craapValues = [5, 5, 5, 5, 5];
+      appState.ccMode = `license`;
+      appState.ccFlags = { NC: false, ND: false, SA: false };
+
+      if (msgEl) msgEl.textContent = `已重置全部關卡進度，重新出發吧！`;
+      const mascotEl = document.getElementById(`mascot-speech`);
+      if (mascotEl) mascotEl.textContent = `波比偵探提示：已為你整理好全新冒險地圖，準備好隨時開始挑戰！`;
+
+      renderQuizzes();
+      loadCraapPreset(`science`);
+      renderCCMixer();
+      updateDashboardStats();
+      persistState();
+    }
+
+    function exportLearningReport() {
+      let totalScore = 0;
+      const lines = [
+        `=== 粉紅思辨大冒險：媒體識讀與資訊評估成績單 ===`,
+        `最高連勝紀錄：${appState.bestStreak} 連對`,
+        ``
+      ];
+      for (let s = 1; s <= 5; s++) {
+        const sQuestions = QUIZ_DATA.filter(q => q.stage === s);
+        const sCorrect = sQuestions.filter(q => appState.answers[q.id] && appState.answers[q.id].correct).length;
+        totalScore += sCorrect * 10;
+        lines.push(`第 ${s} 關得分：${sCorrect * 10} / 30 分（答對 ${sCorrect} / 3 題）`);
+      }
+      lines.push(``);
+      lines.push(`總成績：${totalScore} / 150 分`);
+      lines.push(`心法口訣：停看聽、比報查證、區辨事實與意見、CRAAP + 5W1H、尊重創用 CC 授權與公共利益！`);
+      const reportText = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `media_literacy_report.txt`
+        });
+      }
+      const msgEl = document.getElementById(`hud-status-msg`);
+      if (msgEl) msgEl.textContent = `已匯出你的媒體識讀學習成績單（總分 ${totalScore} / 150）！`;
+    }
+
+    /* State Persistence via notebookAppApi */
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+      if (typeof saved.streak === `number`) appState.streak = saved.streak;
+      if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+      if (typeof saved.craapPreset === `string`) appState.craapPreset = saved.craapPreset;
+      if (Array.isArray(saved.craapValues) && saved.craapValues.length === 5) appState.craapValues = saved.craapValues;
+      if (typeof saved.ccMode === `string`) appState.ccMode = saved.ccMode;
+      if (saved.ccFlags && typeof saved.ccFlags === `object`) appState.ccFlags = saved.ccFlags;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState({
+          answers: appState.answers,
+          streak: appState.streak,
+          bestStreak: appState.bestStreak,
+          craapPreset: appState.craapPreset,
+          craapValues: appState.craapValues,
+          ccMode: appState.ccMode,
+          ccFlags: appState.ccFlags
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved) applySavedState(saved);
+      }
+
+      renderQuizzes();
+      const ids = [`slider-c`, `slider-r`, `slider-a1`, `slider-a2`, `slider-p`];
+      ids.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(appState.craapValues[i]);
+      });
+      [`science`, `blog`, `old`].forEach(p => {
+        const b = document.getElementById(`craap-preset-${p}`);
+        if (b) b.classList.toggle(`active`, p === appState.craapPreset);
+      });
+      renderCraapRadar();
+      renderCCMixer();
+      updateDashboardStats();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
